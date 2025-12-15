@@ -1,0 +1,558 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Talentify Brand Color Palette - Based on Logo Gradient */
+:root {
+    /* Background Layers - Dark Navy (matching logo text) */
+    --bg-deep-void: #0F172A;
+    --bg-surface: #1E293B;
+    --bg-card: #334155;
+    --bg-card-hover: #475569;
+    --bg-elevated: #475569;
+
+    /* Logo Gradient Colors - Primary Palette */
+    /* Dark Blue/Indigo (bottom left) */
+    --logo-dark-blue: #1E3A8A;
+    --logo-dark-indigo: #312E81;
+
+    /* Medium Blue (left side) */
+    --logo-medium-blue: #3B82F6;
+    --logo-blue: #2563EB;
+
+    /* Light Blue/Cyan (top left & center) */
+    --logo-cyan: #06B6D4;
+    --logo-cyan-light: #22D3EE;
+    --logo-cyan-bright: #67E8F9;
+
+    /* Purple/Magenta (center to right) */
+    --logo-purple: #A855F7;
+    --logo-magenta: #EC4899;
+    --logo-violet: #8B5CF6;
+
+    /* Orange (top right lines & nodes) */
+    --logo-orange: #F97316;
+    --logo-orange-bright: #FB923C;
+
+    /* Yellow/Orange Light (extreme points) */
+    --logo-yellow: #FBBF24;
+    --logo-yellow-light: #FCD34D;
+    --logo-amber: #F59E0B;
+
+    /* Primary Colors (from logo) */
+    --primary-cyan: var(--logo-cyan);
+    --primary-cyan-light: var(--logo-cyan-light);
+    --primary-cyan-dark: #0891B2;
+
+    /* Secondary Colors (from logo) */
+    --secondary-indigo: var(--logo-medium-blue);
+    --secondary-indigo-light: var(--logo-blue);
+    --secondary-indigo-dark: var(--logo-dark-blue);
+
+    /* Accent Colors (from logo gradient) */
+    --accent-purple: var(--logo-purple);
+    --accent-magenta: var(--logo-magenta);
+    --accent-orange: var(--logo-orange);
+    --accent-yellow: var(--logo-yellow);
+    --accent-violet: var(--logo-violet);
+
+    /* Semantic Colors (using logo palette) */
+    --success: #10B981;
+    --warning: var(--logo-orange);
+    --error: #EF4444;
+    --info: var(--logo-medium-blue);
+
+    /* Text Hierarchy (matching logo text color) */
+    --text-primary: #F8FAFC;
+    --text-secondary: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-disabled: #64748B;
+    --text-brand: var(--logo-dark-indigo);
+
+    /* Border & Dividers */
+    --border-light: #475569;
+    --border-medium: #64748B;
+    --border-heavy: #94A3B8;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(30, 41, 59, 0.75);
+    --glass-border: rgba(71, 85, 105, 0.4);
+    --glass-shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* Talentify Brand Background - Enhanced Vibrancy (Opción A) */
+.stApp {
+    background:
+        /* Enhanced gradient overlays with increased opacity */
+        radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.10) 0%, transparent 60%),
+        radial-gradient(circle at 20% 30%, rgba(236, 72, 153, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 90% 70%, rgba(249, 115, 22, 0.10) 0%, transparent 50%),
+        /* Base gradient */
+        linear-gradient(135deg, var(--bg-deep-void) 0%, var(--bg-surface) 100%);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* Enhanced Sidebar Glassmorphism */
+[data-testid="stSidebar"] {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-right: 1px solid var(--glass-border) !important;
+    box-shadow: 4px 0 24px var(--glass-shadow) !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--text-primary) !important;
+}
+
+/* Enhanced Headers with Better Hierarchy */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Inter', sans-serif !important;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+h1 {
+    font-weight: 800 !important;
+    font-size: 2.5rem !important;
+    /* Logo gradient: Dark Blue → Medium Blue → Cyan → Purple → Orange → Yellow */
+    background: linear-gradient(135deg,
+            var(--logo-dark-blue) 0%,
+            var(--logo-medium-blue) 20%,
+            var(--logo-cyan) 40%,
+            var(--logo-purple) 60%,
+            var(--logo-orange) 80%,
+            var(--logo-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem !important;
+}
+
+h2 {
+    font-weight: 700 !important;
+    font-size: 2rem !important;
+    color: #F3F4F6 !important;
+    /* Soft White-Grey */
+    margin-top: 2rem !important;
+    margin-bottom: 1rem !important;
+}
+
+h3 {
+    font-weight: 600 !important;
+    font-size: 1.5rem !important;
+    color: #E2E8F0 !important;
+    /* Cool Light Grey */
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+}
+
+/* Enhanced Widget Labels (Filters, Inputs) */
+[data-testid="stWidgetLabel"] {
+    color: #E2E8F0 !important;
+    font-weight: 500 !important;
+    font-size: 0.95rem !important;
+}
+
+/* Enhanced Selectbox & Multiselect Text */
+.stMultiSelect div[data-baseweb="select"] span,
+.stSelectbox div[data-baseweb="select"] span {
+    color: #F3F4F6 !important;
+}
+
+h4 {
+    font-weight: 600 !important;
+    font-size: 1.25rem !important;
+    color: #E2E8F0 !important;
+}
+
+
+/* Metrics - Monospace Font with Logo Colors */
+[data-testid="stMetricValue"] {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 2rem !important;
+    font-weight: 600 !important;
+    background: linear-gradient(135deg, var(--logo-cyan), var(--logo-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-testid="stMetricLabel"] {
+    font-family: 'Inter', sans-serif !important;
+    color: var(--text-muted) !important;
+    font-size: 0.875rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+[data-testid="stMetricDelta"] {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Footer */
+.footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    opacity: 0.8;
+}
+
+.footer a {
+    color: var(--logo-cyan);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--logo-purple);
+}
+
+/* Enhanced Buttons with Talentify Logo Gradient */
+.stButton>button {
+    background: linear-gradient(135deg,
+            var(--logo-medium-blue) 0%,
+            var(--logo-cyan) 50%,
+            var(--logo-purple) 100%) !important;
+    color: #FFFFFF !important;
+    /* Pure White */
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 2rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.stButton>button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.stButton>button:hover {
+    transform: translateY(-2px) scale(1.02);
+    background: linear-gradient(135deg,
+            var(--logo-cyan) 0%,
+            var(--logo-purple) 50%,
+            var(--logo-orange) 100%) !important;
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.5) !important;
+}
+
+.stButton>button:hover::before {
+    left: 100%;
+}
+
+.stButton>button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Radio Buttons (Navigation) */
+[data-testid="stRadio"]>div {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(12px);
+    padding: 0.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+}
+
+[data-testid="stRadio"] label {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stRadio"] label:has(input:checked) {
+    background: linear-gradient(135deg, var(--logo-cyan), var(--logo-purple)) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* Enhanced Text Inputs with Better Accessibility */
+.stTextInput input,
+.stTextArea textarea {
+    background: var(--glass-bg) !important;
+    border: 2px solid var(--border-medium) !important;
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', sans-serif !important;
+    padding: 1rem !important;
+    backdrop-filter: blur(8px) !important;
+    transition: all 0.3s ease !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--logo-cyan) !important;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2) !important;
+    background: var(--bg-card-hover) !important;
+}
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* Enhanced Selectbox & Multiselect */
+[data-baseweb="select"] {
+    background: var(--glass-bg) !important;
+    border: 2px solid var(--border-medium) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px) !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-baseweb="select"]:hover {
+    border-color: var(--logo-cyan-light) !important;
+}
+
+[data-baseweb="select"]:focus-within {
+    border-color: var(--logo-cyan) !important;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2) !important;
+}
+
+/* Enhanced Expanders with Better Visual Hierarchy */
+[data-testid="stExpander"] {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow: 0 4px 16px var(--glass-shadow) !important;
+    margin-bottom: 0.75rem !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stExpander"]:hover {
+    border-color: var(--border-medium) !important;
+    box-shadow: 0 8px 24px var(--glass-shadow) !important;
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 1.1rem !important;
+    padding: 1rem 1.5rem !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stExpander"] summary:hover {
+    color: var(--logo-cyan-light) !important;
+}
+
+[data-testid="stExpander"] summary::marker {
+    color: var(--logo-cyan) !important;
+}
+
+/* Chat Messages */
+[data-testid="stChatMessage"] {
+    background: rgba(30, 41, 59, 0.6) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(12px);
+}
+
+[data-testid="stChatMessage"] p {
+    color: var(--text-main) !important;
+}
+
+/* Code Blocks - Monospace with Logo Colors */
+code {
+    font-family: 'JetBrains Mono', monospace !important;
+    background: rgba(6, 182, 212, 0.15) !important;
+    color: var(--logo-cyan-light) !important;
+    padding: 0.2rem 0.4rem !important;
+    border-radius: 4px !important;
+    font-size: 0.875rem !important;
+    border: 1px solid rgba(6, 182, 212, 0.3) !important;
+}
+
+/* Progress Bar with Logo Gradient */
+.stProgress div div {
+    background: linear-gradient(90deg,
+            var(--logo-medium-blue) 0%,
+            var(--logo-cyan) 50%,
+            var(--logo-purple) 100%) !important;
+}
+
+/* Dividers */
+hr {
+    border-color: var(--border-subtle) !important;
+    opacity: 0.3;
+}
+
+/* Enhanced Alert Messages with Semantic Colors */
+.stSuccess,
+.stError,
+.stWarning,
+.stInfo {
+    border-left-width: 4px;
+    border-left-style: solid;
+    border-radius: 12px;
+    padding: 1rem 1.5rem !important;
+    margin: 0.75rem 0 !important;
+    backdrop-filter: blur(8px);
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+}
+
+.stSuccess {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-left-color: var(--success) !important;
+    border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.stError {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-left-color: var(--error) !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.stWarning {
+    background: rgba(249, 115, 22, 0.1) !important;
+    border-left-color: var(--logo-orange) !important;
+    border-color: rgba(249, 115, 22, 0.2) !important;
+}
+
+.stInfo {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border-left-color: var(--logo-medium-blue) !important;
+    border-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Altair Charts - Dark Theme */
+.vega-embed {
+    background: transparent !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-deep-void);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--logo-cyan), var(--logo-purple));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--logo-purple), var(--logo-orange));
+}
+
+/* Download Button */
+.stDownloadButton>button {
+    background: rgba(168, 85, 247, 0.2) !important;
+    color: var(--logo-purple) !important;
+    border: 1px solid var(--logo-purple) !important;
+}
+
+.stDownloadButton>button:hover {
+    background: linear-gradient(135deg, var(--logo-purple), var(--logo-orange)) !important;
+    color: var(--text-primary) !important;
+    transform: translateY(-1px);
+    border-color: transparent !important;
+}
+
+/* Enhanced DataFrames */
+[data-testid="stDataFrame"] {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+/* Enhanced Metrics with Better Visual Appeal */
+[data-testid="stMetric"] {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
+    padding: 1.5rem !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow: 0 4px 16px var(--glass-shadow) !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--glass-shadow) !important;
+    border-color: var(--border-medium) !important;
+}
+
+/* Subtle Animations for Better UX */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stMarkdown,
+.stText,
+.stHeader {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Enhanced Tab Navigation */
+[data-testid="stTabs"] [data-testid="stTab"] {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.5rem !important;
+    margin-right: 0.5rem !important;
+    transition: all 0.3s ease !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stTabs"] [data-testid="stTab"][aria-selected="true"] {
+    background: linear-gradient(135deg, var(--logo-cyan), var(--logo-purple)) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4) !important;
+}
+
+[data-testid="stTabs"] [data-testid="stTab"]:hover {
+    background: rgba(6, 182, 212, 0.15) !important;
+    color: var(--logo-cyan-light) !important;
+}
+
+/* Loading Spinner Enhancement with Logo Colors */
+.stSpinner>div>div {
+    border-color: var(--logo-cyan) !important;
+    border-top-color: transparent !important;
+}
+
+/* Enhanced Progress Bars with Logo Gradient */
+.stProgress>div>div>div {
+    background: linear-gradient(90deg,
+            var(--logo-medium-blue) 0%,
+            var(--logo-cyan) 50%,
+            var(--logo-purple) 100%) !important;
+}

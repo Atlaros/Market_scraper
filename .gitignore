@@ -1,0 +1,53 @@
+# Environment variables
+.env
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Test and diagnostic files (temporary)
+test_*.py
+diagnose_*.py
+verify_*.py
+check_*.py
+*_result.txt
+run_watchman.py
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# ChromaDB (regenerates automatically)
+chroma_db/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+*.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/
+
+# Sensitive Data and Keys
+*.pem
+*.key
+*.p12
+*.jks
+*.hprof
+*.log
+scraper.log
+secrets.json
+client_secrets.json
+credentials.json
